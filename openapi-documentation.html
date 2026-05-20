@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Peminjaman Barang API - OpenAPI Documentation</title>
+    <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@3/swagger-ui-bundle.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@3/swagger-ui-standalone-preset.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@3/swagger-ui.css">
+    <style>
+        html {
+            box-sizing: border-box;
+            overflow: -moz-scrollbars-vertical;
+            overflow-y: scroll;
+        }
+        *, *:before, *:after {
+            box-sizing: inherit;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+        }
+        .info-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .info-header h1 {
+            margin: 0 0 10px 0;
+        }
+        .info-header p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="info-header">
+    <h1>🎯 Sistem Peminjaman Barang API</h1>
+    <p><strong>Version:</strong> 1.0.0</p>
+    <p>REST API untuk sistem peminjaman barang laboratorium</p>
+    <p>📧 <strong>Contact:</strong> admin@peminjaman.com</p>
+</div>
+
+<div id="swagger-ui"></div>
+
+<script>
+    const spec = {
+        "openapi": "3.0.1",
+        "info": {
+            "title": "Sistem Peminjaman Barang API",
+            "description": "REST API untuk sistem peminjaman barang laboratorium",
+            "contact": {
+                "name": "Admin",
+                "email": "admin@peminjaman.com"
+            },
+            "version": "1.0.0"
+        },
+        "servers": [
+            {
+                "url": "http://localhost:8080",
+                "description": "Local Development Server"
+            }
+        ],
+        "security": [
+            {
+                "Bearer Authentication": []
+            }
+        ],
+        "tags": [
+            {
+                "name": "Authentication",
+                "description": "Endpoint untuk login dan register"
+            },
+            {
+                "name": "Barang",
+                "description": "Endpoint untuk mengelola data barang"
+            },
+            {
+                "name": "Kategori",
+                "description": "Endpoint untuk mengelola kategori barang"
+            },
+            {
+                "name": "Peminjaman",
+                "description": "Endpoint untuk mengelola peminjaman barang"
+            },
+            {
+                "name": "Detail Peminjaman",
+                "description": "Endpoint untuk mengelola detail peminjaman"
+            },
+            {
+                "name": "User Management",
+                "description": "Endpoint untuk mengelola data user"
+            }
+        ],
+        "paths": {
+            "/auth/login": {
+                "post": {
+                    "tags": ["Authentication"],
+                    "summary": "Login user",
+                    "description": "Melakukan login dan mendapatkan JWT token",
+                    "requestBody": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoginRequest"
+                                }
+                            }
+                        },
+                        "required": true
+                    },
+                    "responses": {
+                        "200": {
+                            "description": "Login berhasil",
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "$ref": "#/components/schemas/ApiResponseAuthResponse"
+                                    }
+                                }
+                            }
+                        },
+                        "401": {
+                            "description": "Email atau password salah"
+                        }
+                    }
+                }
+            },
+            "/auth/register": {
+                "post": {
+                    "tags": ["Authentication"],
+                    "summary": "Register user baru",
+                    "description": "Mendaftarkan user baru ke sistem",
+                    "requestBody": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RegisterRequest"
+                                }
+                            }
+                        },
+                        "required": true
+                    },
+                    "responses": {
+                        "200": {
+                            "description": "Registrasi berhasil",
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "$ref": "#/components/schemas/ApiResponseUserResponse"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "/barang": {
+                "get": {
+                    "tags": ["Barang"],
+                    "summary": "List semua barang",
+                    "responses": {
+                        "200": {
+                            "description": "Data barang berhasil diambil",
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "$ref": "#/components/schemas/ApiResponseListBarangResponse"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "post": {
+                    "tags": ["Barang"],
+                    "summary": "Tambah barang baru",
+                    "security": [
+                        {
+                            "Bearer Authentication": []
+                        }
+                    ],
+                    "requestBody": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BarangRequest"
+                                }
+                            }
+                        },
+                        "required": true
+                    },
+                    "responses": {
+                        "200": {
+                            "description": "Barang berhasil ditambahkan",
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "$ref": "#/components/schemas/ApiResponseBarangResponse"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "/barang/{id}": {
+                "get": {
+                    "tags": ["Barang"],
+                    "summary": "Detail barang by ID",
+                    "parameters": [
+                        {
+                            "name": "id",
+                            "in": "path",
+                            "required": true,
+                            "schema": {
+                                "type": "integer"
+                            }
+                        }
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "Data barang ditemukan",
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "$ref": "#/components/schemas/ApiResponseBarangResponse"
+                                    }
+                                }
+                            }
+                        },
+                        "404": {
+                            "description": "Barang tidak ditemukan"
+                        }
+                    }
+                },
+                "put": {
+                    "tags": ["Barang"],
+                    "summary": "Update barang",
+                    "security": [
+                        {
+                            "Bearer Authentication": []
+                        }
+                    ],
+                    "parameters": [
+                        {
+                            "name": "id",
+                            "in": "path",
+                            "required": true,
+                            "schema": {
+                                "type": "integer"
+                            }
+                        }
+                    ],
+                    "requestBody": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BarangRequest"
+                                }
+                            }
+                        },
+                        "required": true
+                    },
+                    "responses": {
+                        "200": {
+                            "description": "Barang berhasil diupdate"
+                        }
+                    }
+                },
+                "delete": {
+                    "tags": ["Barang"],
+                    "summary": "Hapus barang",
+                    "security": [
+                        {
+                            "Bearer Authentication": []
+                        }
+                    ],
+                    "parameters": [
+                        {
+                            "name": "id",
+                            "in": "path",
+                            "required": true,
+                            "schema": {
+                                "type": "integer"
+                            }
+                        }
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "Barang berhasil dihapus"
+                        }
+                    }
+                }
+            },
+            "/barang/search": {
+                "get": {
+                    "tags": ["Barang"],
+                    "summary": "Cari barang berdasarkan nama atau kode",
+                    "parameters": [
+                        {
+                            "name": "q",
+                            "in": "query",
+                            "required": true,
+                            "schema": {
+                                "type": "string"
+                            }
+                        }
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "Hasil pencarian barang",
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "$ref": "#/components/schemas/ApiResponseListBarangResponse"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "/kategori": {
+                "get": {
+                    "tags": ["Kategori"],
+                    "summary": "List semua kategori",
+                    "security": [
+                        {
+                            "Bearer Authentication": []
+                        }
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "Data kategori berhasil diambil",
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "$ref": "#/components/schemas/ApiResponseListKategoriResponse"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "post": {
+                    "tags": ["Kategori"],
+                    "summary": "Tambah kategori baru",
+                    "security": [
+                        {
+                            "Bearer Authentication": []
+                        }
+                    ],
+                    "requestBody": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/KategoriRequest"
+                                }
+                            }
+                        },
+                        "required": true
+                    },
+                    "responses": {
+                        "200": {
+                            "description": "Kategori berhasil ditambahkan"
+                        }
+                    }
+                }
+            },
+            "/kategori/{id}": {
+                "get": {
+                    "tags": ["Kategori"],
+                    "summary": "Detail kategori by ID",
+                    "security": [
+                        {
+                            "Bearer Authentication": []
+                        }
+                    ],
+                    "parameters": [
+                        {
+                            "name": "id",
+                            "in": "path",
+                            "required": true,
+                            "schema": {
+                                "type": "integer"
+                            }
+                        }
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "Data kategori ditemukan"
+                        }
+                    }
+                },
+                "put": {
+                    "tags": ["Kategori"],
+                    "summary": "Update kategori",
+                    "security": [
+                        {
+                            "Bearer Authentication": []
+                        }
+                    ],
+                    "parameters": [
+                        {
+                            "name": "id",
+                            "in": "path",
+                            "required": true,
+                            "schema": {
+                                "type": "integer"
+                            }
+                        }
+                    ],
+                    "requestBody": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/KategoriRequest"
+                                }
+                            }
+                        }
+                    },
+                    "responses": {
+                        "200": {
+                            "description": "Kategori berhasil diupdate"
+                        }
+                    }
+                },
+                "delete": {
+                    "tags": ["Kategori"],
+                    "summary": "Hapus kategori",
+                    "security": [
+                        {
+                            "Bearer Authentication": []
+                        }
+                    ],
+                    "parameters": [
+                        {
+                            "name": "id",
+                            "in": "path",
+                            "required": true,
+                            "schema": {
+                                "type": "integer"
+                            }
+                        }
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "Kategori berhasil dihapus"
+                        }
+                    }
+                }
+            },
+            "/peminjaman": {
+                "get": {
+                    "tags": ["Peminjaman"],
+                    "summary": "List semua peminjaman",
+                    "security": [
+                        {
+                            "Bearer Authentication": []
+                        }
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "Data peminjaman berhasil diambil",
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "$ref": "#/components/schemas/ApiResponseListPeminjamanResponse"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "post": {
+                    "tags": ["Peminjaman"],
+                    "summary": "Buat pengajuan peminjaman baru",
+                    "security": [
+                        {
+                            "Bearer Authentication": []
+                        }
+                    ],
+                    "requestBody": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PeminjamanRequest"
+                                }
+                            }
+                        },
+                        "required": true
+                    },
+                    "responses": {
+                        "200": {
+                            "description": "Peminjaman berhasil diajukan"
+                        }
+                    }
+                }
+            },
+            "/peminjaman/{id}": {
+                "get": {
+                    "tags": ["Peminjaman"],
+                    "summary": "Detail peminjaman by ID beserta detail_peminjaman",
+                    "parameters": [
+                        {
+                            "name": "id",
+                            "in": "path",
+                            "required": true,
+                            "schema": {
+                                "type": "integer"
+                            }
+                        }
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "Data peminjaman ditemukan"
+                        }
+                    }
+                }
+            },
+            "/peminjaman/my": {
+                "get": {
+                    "tags": ["Peminjaman"],
+                    "summary": "Peminjaman milik user yang sedang login",
+                    "security": [
+                        {
+                            "Bearer Authentication": []
+                        }
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "Data peminjaman saya"
+                        }
+                    }
+                }
+            },
+            "/peminjaman/{id}/setujui": {
+                "put": {
+                    "tags": ["Peminjaman"],
+                    "summary": "Setujui peminjaman",
+                    "security": [
+                        {
+                            "Bearer Authentication": []
+                        }
+                    ],
+                    "parameters": [
+                        {
+                            "name": "id",
+                            "in": "path",
+                            "required": true,
+                            "schema": {
+                                "type": "integer"
+                            }
+                        }
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "Peminjaman berhasil disetujui"
+                        }
+                    }
+                }
+            },
+            "/peminjaman/{id}/tolak": {
+                "put": {
+                    "tags": ["Peminjaman"],
+                    "summary": "Tolak peminjaman",
+                    "security": [
+                        {
+                            "Bearer Authentication": []
+                        }
+                    ],
+                    "parameters": [
+                        {
+                            "name": "id",
+                            "in": "path",
+                            "required": true,
+                            "schema": {
+                                "type": "integer"
+                            }
+                        }
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "Peminjaman berhasil ditolak"
+                        }
+                    }
+                }
+            },
+            "/peminjaman/{id}/kembalikan": {
+                "put": {
+                    "tags": ["Peminjaman"],
+                    "summary": "Proses pengembalian barang",
+                    "security": [
+                        {
+                            "Bearer Authentication": []
+                        }
+                    ],
+                    "parameters": [
+                        {
+                            "name": "id",
+                            "in": "path",
+                            "required": true,
+                            "schema": {
+                                "type": "integer"
+                            }
+                        }
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "Barang berhasil dikembalikan"
+                        }
+                    }
+                }
+            },
+            "/detail-peminjaman/{id}": {
+                "get": {
+                    "tags": ["Detail Peminjaman"],
+                    "summary": "Detail peminjaman by ID",
+                    "parameters": [
+                        {
+                            "name": "id",
+                            "in": "path",
+                            "required": true,
+                            "schema": {
+                                "type": "integer"
+                            }
+                        }
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "Data detail peminjaman ditemukan"
+                        }
+                    }
+                },
+                "put": {
+                    "tags": ["Detail Peminjaman"],
+                    "summary": "Update kondisi kembali barang",
+                    "parameters": [
+                        {
+                            "name": "id",
+                            "in": "path",
+                            "required": true,
+                            "schema": {
+                                "type": "integer"
+                            }
+                        }
+                    ],
+                    "requestBody": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "kondisiKembali": {
+                                            "type": "string",
+                                            "enum": ["BAIK", "RUSAK_RINGAN", "RUSAK_BERAT"]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "responses": {
+                        "200": {
+                            "description": "Kondisi kembali berhasil diupdate"
+                        }
+                    }
+                },
+                "delete": {
+                    "tags": ["Detail Peminjaman"],
+                    "summary": "Hapus detail peminjaman",
+                    "parameters": [
+                        {
+                            "name": "id",
+                            "in": "path",
+                            "required": true,
+                            "schema": {
+                                "type": "integer"
+                            }
+                        }
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "Detail peminjaman berhasil dihapus"
+                        }
+                    }
+                }
+            },
+            "/detail-peminjaman": {
+                "post": {
+                    "tags": ["Detail Peminjaman"],
+                    "summary": "Tambah detail ke peminjaman",
+                    "parameters": [
+                        {
+                            "name": "idPeminjaman",
+                            "in": "query",
+                            "required": true,
+                            "schema": {
+                                "type": "integer"
+                            }
+                        }
+                    ],
+                    "requestBody": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DetailPeminjamanRequest"
+                                }
+                            }
+                        },
+                        "required": true
+                    },
+                    "responses": {
+                        "200": {
+                            "description": "Detail peminjaman berhasil ditambahkan"
+                        }
+                    }
+                }
+            },
+            "/users": {
+                "get": {
+                    "tags": ["User Management"],
+                    "summary": "List semua user",
+                    "security": [
+                        {
+                            "Bearer Authentication": []
+                        }
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "Data user berhasil diambil",
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "$ref": "#/components/schemas/ApiResponseListUserResponse"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "/users/{id}": {
+                "get": {
+                    "tags": ["User Management"],
+                    "summary": "Detail user by ID",
+                    "security": [
+                        {
+                            "Bearer Authentication": []
+                        }
+                    ],
+                    "parameters": [
+                        {
+                            "name": "id",
+                            "in": "path",
+                            "required": true,
+                            "schema": {
+                                "type": "integer"
+                            }
+                        }
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "Data user ditemukan"
+                        }
+                    }
+                },
+                "put": {
+                    "tags": ["User Management"],
+                    "summary": "Update user",
+                    "security": [
+                        {
+                            "Bearer Authentication": []
+                        }
+                    ],
+                    "parameters": [
+                        {
+                            "name": "id",
+                            "in": "path",
+                            "required": true,
+                            "schema": {
+                                "type": "integer"
+                            }
+                        }
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "User berhasil diupdate"
+                        }
+                    }
+                },
+                "delete": {
+                    "tags": ["User Management"],
+                    "summary": "Hapus user",
+                    "security": [
+                        {
+                            "Bearer Authentication": []
+                        }
+                    ],
+                    "parameters": [
+                        {
+                            "name": "id",
+                            "in": "path",
+                            "required": true,
+                            "schema": {
+                                "type": "integer"
+                            }
+                        }
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "User berhasil dihapus"
+                        }
+                    }
+                }
+            }
+        },
+        "components": {
+            "securitySchemes": {
+                "Bearer Authentication": {
+                    "type": "http",
+                    "scheme": "bearer",
+                    "bearerFormat": "JWT",
+                    "description": "Masukkan JWT token"
+                }
+            },
+            "schemas": {
+                "LoginRequest": {
+                    "type": "object",
+                    "properties": {
+                        "email": {
+                            "type": "string",
+                            "example": "user@example.com"
+                        },
+                        "password": {
+                            "type": "string",
+                            "example": "password123"
+                        }
+                    },
+                    "required": ["email", "password"]
+                },
+                "RegisterRequest": {
+                    "type": "object",
+                    "properties": {
+                        "nama": {
+                            "type": "string",
+                            "example": "John Doe"
+                        },
+                        "email": {
+                            "type": "string",
+                            "example": "john@example.com"
+                        },
+                        "password": {
+                            "type": "string",
+                            "example": "password123"
+                        },
+                        "noIdentitas": {
+                            "type": "string",
+                            "example": "123456789"
+                        },
+                        "role": {
+                            "type": "string",
+                            "enum": ["PEMINJAM", "PETUGAS", "ADMIN"],
+                            "example": "PEMINJAM"
+                        }
+                    },
+                    "required": ["nama", "email", "password", "noIdentitas", "role"]
+                },
+                "BarangRequest": {
+                    "type": "object",
+                    "properties": {
+                        "kodeBarang": {
+                            "type": "string",
+                            "example": "BRG001"
+                        },
+                        "namaBarang": {
+                            "type": "string",
+                            "example": "Mikroskop"
+                        },
+                        "stok": {
+                            "type": "integer",
+                            "example": 5
+                        },
+                        "idKategori": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    "required": ["kodeBarang", "namaBarang", "stok", "idKategori"]
+                },
+                "BarangResponse": {
+                    "type": "object",
+                    "properties": {
+                        "idBarang": {
+                            "type": "integer",
+                            "example": 1
+                        },
+                        "kodeBarang": {
+                            "type": "string",
+                            "example": "BRG001"
+                        },
+                        "namaBarang": {
+                            "type": "string",
+                            "example": "Mikroskop"
+                        },
+                        "stok": {
+                            "type": "integer",
+                            "example": 5
+                        },
+                        "kategori": {
+                            "$ref": "#/components/schemas/KategoriResponse"
+                        }
+                    }
+                },
+                "KategoriRequest": {
+                    "type": "object",
+                    "properties": {
+                        "namaKategori": {
+                            "type": "string",
+                            "example": "Peralatan Laboratorium"
+                        },
+                        "deskripsi": {
+                            "type": "string",
+                            "example": "Peralatan untuk kebutuhan lab"
+                        }
+                    },
+                    "required": ["namaKategori"]
+                },
+                "KategoriResponse": {
+                    "type": "object",
+                    "properties": {
+                        "idKategori": {
+                            "type": "integer",
+                            "example": 1
+                        },
+                        "namaKategori": {
+                            "type": "string",
+                            "example": "Peralatan Laboratorium"
+                        },
+                        "deskripsi": {
+                            "type": "string",
+                            "example": "Peralatan untuk kebutuhan lab"
+                        }
+                    }
+                },
+                "PeminjamanRequest": {
+                    "type": "object",
+                    "properties": {
+                        "tglPinjam": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2024-05-20"
+                        },
+                        "tglKembaliDirencanakan": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2024-05-27"
+                        },
+                        "keterangan": {
+                            "type": "string",
+                            "example": "Peminjaman untuk praktikum"
+                        },
+                        "details": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/components/schemas/DetailPeminjamanRequest"
+                            }
+                        }
+                    },
+                    "required": ["tglPinjam", "tglKembaliDirencanakan"]
+                },
+                "PeminjamanResponse": {
+                    "type": "object",
+                    "properties": {
+                        "idPeminjaman": {
+                            "type": "integer",
+                            "example": 1
+                        },
+                        "tglPinjam": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2024-05-20"
+                        },
+                        "tglKembaliDirencanakan": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2024-05-27"
+                        },
+                        "tglKembaliAktual": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "status": {
+                            "type": "string",
+                            "enum": ["PENDING", "DISETUJUI", "DITOLAK", "DIKEMBALIKAN"]
+                        },
+                        "keterangan": {
+                            "type": "string"
+                        },
+                        "user": {
+                            "$ref": "#/components/schemas/UserResponse"
+                        },
+                        "details": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/components/schemas/DetailPeminjamanResponse"
+                            }
+                        }
+                    }
+                },
+                "DetailPeminjamanRequest": {
+                    "type": "object",
+                    "properties": {
+                        "idBarang": {
+                            "type": "integer",
+                            "example": 1
+                        },
+                        "jumlah": {
+                            "type": "integer",
+                            "example": 2
+                        },
+                        "kondisiKembali": {
+                            "type": "string",
+                            "enum": ["BAIK", "RUSAK_RINGAN", "RUSAK_BERAT"]
+                        }
+                    },
+                    "required": ["idBarang", "jumlah"]
+                },
+                "DetailPeminjamanResponse": {
+                    "type": "object",
+                    "properties": {
+                        "idDetailPeminjaman": {
+                            "type": "integer"
+                        },
+                        "barang": {
+                            "$ref": "#/components/schemas/BarangResponse"
+                        },
+                        "jumlah": {
+                            "type": "integer"
+                        },
+                        "kondisiKembali": {
+                            "type": "string",
+                            "enum": ["BAIK", "RUSAK_RINGAN", "RUSAK_BERAT"]
+                        }
+                    }
+                },
+                "UserResponse": {
+                    "type": "object",
+                    "properties": {
+                        "idUser": {
+                            "type": "integer"
+                        },
+                        "nama": {
+                            "type": "string"
+                        },
+                        "email": {
+                            "type": "string"
+                        },
+                        "noIdentitas": {
+                            "type": "string"
+                        },
+                        "role": {
+                            "type": "string",
+                            "enum": ["PEMINJAM", "PETUGAS", "ADMIN"]
+                        }
+                    }
+                },
+                "AuthResponse": {
+                    "type": "object",
+                    "properties": {
+                        "token": {
+                            "type": "string",
+                            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                        },
+                        "user": {
+                            "$ref": "#/components/schemas/UserResponse"
+                        }
+                    }
+                },
+                "ApiResponseAuthResponse": {
+                    "type": "object",
+                    "properties": {
+                        "success": {
+                            "type": "boolean"
+                        },
+                        "message": {
+                            "type": "string"
+                        },
+                        "data": {
+                            "$ref": "#/components/schemas/AuthResponse"
+                        }
+                    }
+                },
+                "ApiResponseUserResponse": {
+                    "type": "object",
+                    "properties": {
+                        "success": {
+                            "type": "boolean"
+                        },
+                        "message": {
+                            "type": "string"
+                        },
+                        "data": {
+                            "$ref": "#/components/schemas/UserResponse"
+                        }
+                    }
+                },
+                "ApiResponseBarangResponse": {
+                    "type": "object",
+                    "properties": {
+                        "success": {
+                            "type": "boolean"
+                        },
+                        "message": {
+                            "type": "string"
+                        },
+                        "data": {
+                            "$ref": "#/components/schemas/BarangResponse"
+                        }
+                    }
+                },
+                "ApiResponseListBarangResponse": {
+                    "type": "object",
+                    "properties": {
+                        "success": {
+                            "type": "boolean"
+                        },
+                        "message": {
+                            "type": "string"
+                        },
+                        "data": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/components/schemas/BarangResponse"
+                            }
+                        }
+                    }
+                },
+                "ApiResponseListKategoriResponse": {
+                    "type": "object",
+                    "properties": {
+                        "success": {
+                            "type": "boolean"
+                        },
+                        "message": {
+                            "type": "string"
+                        },
+                        "data": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/components/schemas/KategoriResponse"
+                            }
+                        }
+                    }
+                },
+                "ApiResponseListPeminjamanResponse": {
+                    "type": "object",
+                    "properties": {
+                        "success": {
+                            "type": "boolean"
+                        },
+                        "message": {
+                            "type": "string"
+                        },
+                        "data": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/components/schemas/PeminjamanResponse"
+                            }
+                        }
+                    }
+                },
+                "ApiResponseListUserResponse": {
+                    "type": "object",
+                    "properties": {
+                        "success": {
+                            "type": "boolean"
+                        },
+                        "message": {
+                            "type": "string"
+                        },
+                        "data": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/components/schemas/UserResponse"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    };
+
+    window.onload = () => {
+        SwaggerUIBundle({
+            spec: spec,
+            dom_id: '#swagger-ui',
+            presets: [
+                SwaggerUIBundle.presets.apis,
+                SwaggerUIStandalonePreset
+            ],
+            layout: "BaseLayout",
+            deepLinking: true
+        })
+    }
+</script>
+</body>
+</html>

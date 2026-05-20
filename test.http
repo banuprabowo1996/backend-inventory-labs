@@ -1,0 +1,18 @@
+### GET request to example server
+GET http://localhost:4000/api/barang/search
+
+###
+
+####
+POST localhost:4000/api/barang
+content-type: application/json
+
+{
+  "namaBarang": "penggaris",
+  "kodeBarang": "01",
+  "jumlahTotal": 15,
+  "idKategori": 4,
+  "lokasi": "gudang"
+}
+
+####
