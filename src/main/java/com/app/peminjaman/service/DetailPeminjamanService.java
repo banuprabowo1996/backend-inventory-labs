@@ -77,7 +77,7 @@ public class DetailPeminjamanService {
 
     private DetailPeminjamanResponse mapToResponse(DetailPeminjaman detail) {
         return DetailPeminjamanResponse.builder()
-                .idDetail(detail.getIdDetail())
+                .id(detail.getId())
                 .barang(barangService.mapToResponse(detail.getBarang()))
                 .jumlah(detail.getJumlah())
                 .kondisiKembali(detail.getKondisiKembali() != null ? detail.getKondisiKembali().name() : null)

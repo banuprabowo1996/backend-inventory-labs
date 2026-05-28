@@ -25,8 +25,8 @@ public class User implements UserDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_user")
-    private Integer idUser;
+    @Column(name = "id")
+    private Integer id;
 
     @Column(nullable = false, length = 100)
     private String nama;

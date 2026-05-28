@@ -8,5 +8,5 @@ import java.util.List;
 
 @Repository
 public interface DetailPeminjamanRepository extends JpaRepository<DetailPeminjaman, Integer> {
-    List<DetailPeminjaman> findByBarangIdBarang(Integer idBarang);
+    List<DetailPeminjaman> findByBarangId(Integer id);
 }

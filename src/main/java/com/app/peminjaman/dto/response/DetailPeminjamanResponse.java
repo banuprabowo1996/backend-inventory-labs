@@ -6,7 +6,7 @@ import lombok.Data;
 @Data
 @Builder
 public class DetailPeminjamanResponse {
-    private Integer idDetail;
+    private Integer id;
     private BarangResponse barang;
     private Integer jumlah;
     private String kondisiKembali;

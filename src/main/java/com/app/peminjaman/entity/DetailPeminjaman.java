@@ -17,8 +17,8 @@ public class DetailPeminjaman {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_detail")
-    private Integer idDetail;
+    @Column(name = "id")
+    private Integer id;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_peminjaman", nullable = false)

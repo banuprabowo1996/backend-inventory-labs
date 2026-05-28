@@ -6,7 +6,7 @@ import lombok.Data;
 @Data
 @Builder
 public class BarangResponse {
-    private Integer idBarang;
+    private Integer id;
     private KategoriResponse kategori;
     private String namaBarang;
     private String kodeBarang;

@@ -43,7 +43,7 @@ public class PeminjamanController {
     @GetMapping("/my")
     @PreAuthorize("hasRole('PEMINJAM')")
     public ResponseEntity<ApiResponse<List<PeminjamanResponse>>> getMyPeminjaman(@AuthenticationPrincipal User user) {
-        List<PeminjamanResponse> list = peminjamanService.getMyPeminjaman(user.getIdUser());
+        List<PeminjamanResponse> list = peminjamanService.getMyPeminjaman(user.getId());
         return ResponseEntity.ok(ApiResponse.ok("Data peminjaman saya", list));
     }
 

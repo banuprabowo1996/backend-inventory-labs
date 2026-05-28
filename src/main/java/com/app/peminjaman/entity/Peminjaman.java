@@ -20,8 +20,8 @@ public class Peminjaman {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_peminjaman")
-    private Integer idPeminjaman;
+    @Column(name = "id")
+    private Integer id;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_peminjam", nullable = false)

@@ -9,6 +9,6 @@ import java.util.List;
 
 @Repository
 public interface PeminjamanRepository extends JpaRepository<Peminjaman, Integer> {
-    List<Peminjaman> findByPeminjamIdUser(Integer idUser);
+    List<Peminjaman> findByPeminjamId(Integer id);
     List<Peminjaman> findByStatusIn(List<StatusPeminjamanEnum> statuses);
 }

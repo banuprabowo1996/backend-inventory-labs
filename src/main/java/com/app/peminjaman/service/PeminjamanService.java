@@ -44,7 +44,7 @@ public class PeminjamanService {
 
     // Mengambil peminjaman milik user login
     public List<PeminjamanResponse> getMyPeminjaman(Integer userId) {
-        return peminjamanRepository.findByPeminjamIdUser(userId).stream()
+        return peminjamanRepository.findByPeminjamId(userId).stream()
                 .map(this::mapToResponse)
                 .collect(Collectors.toList());
     }
@@ -153,7 +153,7 @@ public class PeminjamanService {
             // Cari kondisi kembali dari request jika tersedia
             if (returnDetails != null) {
                 returnDetails.stream()
-                        .filter(rd -> rd.getIdBarang().equals(barang.getIdBarang()))
+                        .filter(rd -> rd.getIdBarang().equals(barang.getId()))
                         .findFirst()
                         .ifPresent(rd -> {
                             // kondisi_kembali dikirim via field jumlah sebagai placeholder
@@ -187,7 +187,7 @@ public class PeminjamanService {
             // Update kondisi_kembali jika ada di request
             if (returnDetails != null) {
                 returnDetails.stream()
-                        .filter(rd -> rd.getIdDetail().equals(detail.getIdDetail()))
+                        .filter(rd -> rd.getIdDetail().equals(detail.getId()))
                         .findFirst()
                         .ifPresent(rd -> {
                             detail.setKondisiKembali(rd.getKondisiKembali());
@@ -211,7 +211,7 @@ public class PeminjamanService {
         if (peminjaman.getDetails() != null) {
             detailResponses = peminjaman.getDetails().stream()
                     .map(detail -> DetailPeminjamanResponse.builder()
-                            .idDetail(detail.getIdDetail())
+                            .id(detail.getId())
                             .barang(barangService.mapToResponse(detail.getBarang()))
                             .jumlah(detail.getJumlah())
                             .kondisiKembali(detail.getKondisiKembali() != null ? detail.getKondisiKembali().name() : null)
@@ -222,7 +222,7 @@ public class PeminjamanService {
         UserResponse petugasResponse = null;
         if (peminjaman.getPetugas() != null) {
             petugasResponse = UserResponse.builder()
-                    .idUser(peminjaman.getPetugas().getIdUser())
+                    .id(peminjaman.getPetugas().getId())
                     .nama(peminjaman.getPetugas().getNama())
                     .email(peminjaman.getPetugas().getEmail())
                     .role(peminjaman.getPetugas().getRole().name())
@@ -230,9 +230,9 @@ public class PeminjamanService {
         }
 
         return PeminjamanResponse.builder()
-                .idPeminjaman(peminjaman.getIdPeminjaman())
+                .id(peminjaman.getId())
                 .peminjam(UserResponse.builder()
-                        .idUser(peminjaman.getPeminjam().getIdUser())
+                        .id(peminjaman.getPeminjam().getId())
                         .nama(peminjaman.getPeminjam().getNama())
                         .email(peminjaman.getPeminjam().getEmail())
                         .role(peminjaman.getPeminjam().getRole().name())

@@ -58,7 +58,7 @@ public class AuthService {
 
     private UserResponse mapToUserResponse(User user) {
         return UserResponse.builder()
-                .idUser(user.getIdUser())
+                .id(user.getId())
                 .nama(user.getNama())
                 .email(user.getEmail())
                 .role(user.getRole().name())

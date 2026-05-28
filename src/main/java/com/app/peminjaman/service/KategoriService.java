@@ -63,7 +63,7 @@ public class KategoriService {
 
     private KategoriResponse mapToResponse(Kategori kategori) {
         return KategoriResponse.builder()
-                .idKategori(kategori.getIdKategori())
+                .id(kategori.getId())
                 .namaKategori(kategori.getNamaKategori())
                 .deskripsi(kategori.getDeskripsi())
                 .build();

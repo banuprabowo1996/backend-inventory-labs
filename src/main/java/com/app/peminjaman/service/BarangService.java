@@ -90,7 +90,7 @@ public class BarangService {
                 .orElseThrow(() -> new ResourceNotFoundException("Barang tidak ditemukan dengan id: " + id));
 
         // Cek apakah ada peminjaman aktif yang menggunakan barang ini
-        boolean hasActivePeminjaman = detailPeminjamanRepository.findByBarangIdBarang(id).stream()
+        boolean hasActivePeminjaman = detailPeminjamanRepository.findByBarangId(id).stream()
                 .anyMatch(detail -> {
                     StatusPeminjamanEnum status = detail.getPeminjaman().getStatus();
                     return status == StatusPeminjamanEnum.DISETUJUI || status == StatusPeminjamanEnum.DIPINJAM;
@@ -105,9 +105,9 @@ public class BarangService {
 
     public BarangResponse mapToResponse(Barang barang) {
         return BarangResponse.builder()
-                .idBarang(barang.getIdBarang())
+                .id(barang.getId())
                 .kategori(KategoriResponse.builder()
-                        .idKategori(barang.getKategori().getIdKategori())
+                        .id(barang.getKategori().getId())
                         .namaKategori(barang.getKategori().getNamaKategori())
                         .deskripsi(barang.getKategori().getDeskripsi())
                         .build())

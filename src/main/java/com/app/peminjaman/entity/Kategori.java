@@ -18,8 +18,8 @@ public class Kategori {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_kategori")
-    private Integer idKategori;
+    @Column(name = "id")
+    private Integer id;
 
     @Column(name = "nama_kategori", nullable = false, length = 100)
     private String namaKategori;

@@ -57,7 +57,7 @@ public class UserService {
 
     private UserResponse mapToResponse(User user) {
         return UserResponse.builder()
-                .idUser(user.getIdUser())
+                .id(user.getId())
                 .nama(user.getNama())
                 .email(user.getEmail())
                 .role(user.getRole().name())

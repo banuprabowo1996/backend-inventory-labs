@@ -9,7 +9,7 @@ import java.util.List;
 @Data
 @Builder
 public class PeminjamanResponse {
-    private Integer idPeminjaman;
+    private Integer id;
     private UserResponse peminjam;
     private UserResponse petugas;
     private LocalDate tglPinjam;
