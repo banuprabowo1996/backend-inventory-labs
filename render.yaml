@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: peminjaman-api
+    env: java
+    plan: free
+    buildCommand: ./mvnw package -DskipTests
+    startCommand: java -jar target/peminjaman-api-0.0.1-SNAPSHOT.jar
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: peminjaman-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: peminjaman-db
+          property: port
+      - key: DB_USER
+        fromDatabase:
+          name: peminjaman-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: peminjaman-db
+          property: password
+      - key: DB_DATABASE
+        fromDatabase:
+          name: peminjaman-db
+          property: database
+      - key: app_jwt_secret
+        value: peminjaman_secret_key_yang_panjang_dan_aman_minimal_256bit
+
+databases:
+  - name: peminjaman-db
+    plan: free
+    databaseName: db_peminjaman

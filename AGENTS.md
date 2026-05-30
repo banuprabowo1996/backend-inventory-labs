@@ -1,7 +1,7 @@
 # AGENTS.md — backend-inventory-labs
 
 ## Stack
-- Java 17, Spring Boot 3.2.5, Maven (wrapper `./mvnw`), MySQL 8
+- Java 17, Spring Boot 3.2.5, Maven (wrapper `./mvnw`), PostgreSQL 16
 - JWT auth (jjwt 0.11.5), Lombok, Spring Data JPA, springdoc-openapi 2.5.0
 
 ## Quick commands
@@ -14,7 +14,7 @@
 
 ## App config (`application.properties`)
 - Port: **4000**, context-path: `/api` → all endpoints at `http://localhost:4000/api/...`
-- DB: MySQL `jdbc:mysql://localhost:3306/db_peminjaman`, user `root`, no password (or via env vars `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`)
+- DB: PostgreSQL `jdbc:postgresql://localhost:5432/db_peminjaman`, user `postgres`, password `postgres` (or via env vars `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`)
 - JWT secret: `peminjaman_secret_key_yang_panjang_dan_aman_minimal_256bit`, expiration 24h
 - DDL: `spring.jpa.hibernate.ddl-auto=update` — schema auto-created; do NOT commit a migration tool
 - Swagger: `/api/swagger-ui.html`, API docs at `/api/v3/api-docs`
@@ -35,7 +35,7 @@
 
 ## Testing
 - Single smoke test (`PeminjamanApplicationTests`) — `@SpringBootTest` with context loading
-- Requires a running MySQL instance with database `db_peminjaman`
+- Requires a running PostgreSQL instance with database `db_peminjaman`
 - No linter, formatter, or CI configured
 - HTTP request snippets in `test.http` (VS Code REST Client format)
 
@@ -43,7 +43,7 @@
 ```bash
 docker compose up -d
 ```
-- Starts MySQL 8 on port **3307** + the app on port **4000**
+- Starts PostgreSQL 16 on port **5433** + the app on port **4000**
 - Schema auto-created via `ddl-auto=update`
 - DB credentials configured via env vars (`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`)
 - Expose publicly with `ngrok http 4000` (or deploy compose to a cloud VM)
