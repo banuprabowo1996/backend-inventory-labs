@@ -14,7 +14,7 @@
 
 ## App config (`application.properties`)
 - Port: **4000**, context-path: `/api` → all endpoints at `http://localhost:4000/api/...`
-- DB: PostgreSQL `jdbc:postgresql://localhost:5432/db_peminjaman`, user `postgres`, password `postgres` (or via env vars `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`)
+- DB: PostgreSQL `jdbc:postgresql://localhost:5432/db_peminjaman`, user `mac`, no password (or via env vars `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`)
 - JWT secret: `peminjaman_secret_key_yang_panjang_dan_aman_minimal_256bit`, expiration 24h
 - DDL: `spring.jpa.hibernate.ddl-auto=update` — schema auto-created; do NOT commit a migration tool
 - Swagger: `/api/swagger-ui.html`, API docs at `/api/v3/api-docs`
